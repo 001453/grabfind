@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GrabFind Desktop</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #18181b;
+      color: #e4e4e7;
+      padding: 24px;
+      min-height: 100vh;
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin: 0 0 8px 0;
+      background: linear-gradient(90deg, #10b981, #14b8a6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle { color: #71717a; font-size: 0.875rem; margin-bottom: 24px; }
+    .card {
+      background: #27272a;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 0.9rem; margin: 0 0 12px 0; color: #a1a1aa; }
+    .path { font-size: 0.8rem; color: #71717a; word-break: break-all; margin-bottom: 12px; }
+    button {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button:hover { background: #059669; }
+    button.secondary { background: #3f3f46; }
+    button.secondary:hover { background: #52525b; }
+    button.danger { background: #dc2626; }
+    .status { font-size: 0.85rem; margin-top: 12px; padding: 8px; border-radius: 6px; }
+    .status.success { background: #064e3b; color: #34d399; }
+    .status.error { background: #450a0a; color: #f87171; }
+    .status.info { background: #1e3a5f; color: #60a5fa; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <h1>GrabFind</h1>
+  <p class="subtitle">Ekran görüntülerini otomatik olarak GrabFind'a ekler</p>
+
+  <div id="loggedOut" class="card">
+    <h2>GrabFind'a Bağlan</h2>
+    <p style="margin-bottom: 12px; font-size: 0.9rem;">Otomatik yükleme için GrabFind web uygulamasına giriş yapın.</p>
+    <button id="btnConnect">GrabFind'da Giriş Yap</button>
+  </div>
+
+  <div id="loggedIn" class="card hidden">
+    <h2>Bağlantı Durumu</h2>
+    <p class="path" id="loginStatus">✓ GrabFind'a bağlı</p>
+    <button id="btnLogout" class="secondary">Bağlantıyı Kes</button>
+  </div>
+
+  <div class="card">
+    <h2>İzlenecek Klasör</h2>
+    <p class="path" id="watchPath">Yükleniyor...</p>
+    <button id="btnSelectFolder" class="secondary">Klasör Seç</button>
+  </div>
+
+  <div class="card">
+    <h2>Durum</h2>
+    <p id="watchStatus" class="status info">Beklemede...</p>
+  </div>
+
+  <div id="lastUpload" class="card hidden">
+    <h2>Son Yükleme</h2>
+    <p id="lastUploadText" class="path"></p>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
