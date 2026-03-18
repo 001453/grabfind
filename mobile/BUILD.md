@@ -198,14 +198,14 @@ APK çıktısı `preview` profilinde ayarlıdır.
 
 ### 8.2 iOS App Store’a göndermek
 
+**Adım adım rehber:** [APPSTORE_IOS.md](./APPSTORE_IOS.md) dosyasına bakın (App Store Connect kaydı, production build, EAS submit, mağaza bilgileri, incelemeye gönderme).
+
+Kısa özet:
 1. **App Store Connect:** [appstoreconnect.apple.com](https://appstoreconnect.apple.com) → Yeni uygulama oluşturun (bundle ID: `com.grabfind.mobile`).
-2. **EAS ile production build alın** (yukarıdaki `--profile production`).
-3. **Gönderim:** Build bittikten sonra:
-   ```bash
-   npx eas submit --platform ios --profile production
-   ```
-   veya EAS sayfasından “Submit to App Store” ile .ipa’yı yükleyin.
-4. App Store Connect’te sürüm bilgisi, ekran görüntüleri, gizlilik metni, açıklama ekleyip incelemeye gönderin.
+2. **EAS ile production build:** `npx eas build --platform ios --profile production`
+3. **eas.json** içinde `submit.production.ios.ascAppId` alanına App Store Connect’teki **Apple ID** (sayı) değerini yazın.
+4. **Gönderim:** `npx eas submit --platform ios --profile production --latest`
+5. App Store Connect’te sürüm bilgisi, ekran görüntüleri, gizlilik metni, açıklama ekleyip incelemeye gönderin.
 
 ### 8.3 Android Play Store’a göndermek
 

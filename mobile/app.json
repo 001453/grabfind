@@ -16,6 +16,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.grabfind.mobile",
+      "buildNumber": "3",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
@@ -38,7 +39,9 @@
           "iosActivationRules": {
             "NSExtensionActivationSupportsImageWithMaxCount": 10
           },
-          "androidIntentFilters": ["image/*"]
+          "androidIntentFilters": ["image/*"],
+          "iosAppGroupIdentifier": "group.com.grabfind.mobile",
+          "iosShareExtensionBundleIdentifier": "com.grabfind.mobile.share-extension"
         }
       ]
     ],

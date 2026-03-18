@@ -1,5 +1,8 @@
 {
-  "cli": { "version": ">= 5.9.0", "appVersionSource": "remote" },
+  "cli": {
+    "version": ">= 5.9.0",
+    "appVersionSource": "local"
+  },
   "build": {
     "development": {
       "developmentClient": true,
@@ -20,6 +23,13 @@
       "distribution": "store",
       "android": { "buildType": "app-bundle" },
       "ios": {}
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "ascAppId": "6759158426"
+      }
     }
   }
 }
